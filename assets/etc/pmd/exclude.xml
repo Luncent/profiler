@@ -1,0 +1,5 @@
+by.javaguru.profiler.ProfilerApplication=UseUtilityClass
+by.javaguru.profiler.persistence.repository.CourseRepository=MethodNamingConventions
+by.javaguru.profiler.persistence.repository.ExperienceRepository=MethodNamingConventions
+by.javaguru.profiler.persistence.repository.MainEducationRepository=MethodNamingConventions
+by.javaguru.profiler.persistence.repository.RecommendationRepository=MethodNamingConventions
