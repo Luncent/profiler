@@ -45,4 +45,7 @@ public interface CurriculumVitaeRepository extends JpaRepository<CurriculumVitae
 
     @Query("SELECT c.recommendations FROM CurriculumVitae c WHERE c.uuid = ?1")
     List<Recommendation> findAllRecommendationsByCvUuid(String cvUuid);
+
+    @Query("SELECT c.id FROM CurriculumVitae c WHERE c.uuid = ?1")
+    Long findIdByCVUuid(String cvUuid);
 }
