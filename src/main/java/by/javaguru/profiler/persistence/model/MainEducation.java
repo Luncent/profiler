@@ -1,13 +1,7 @@
 package by.javaguru.profiler.persistence.model;
 
 import by.javaguru.profiler.persistence.util.YearDateAttributeConverter;
-import jakarta.persistence.Column;
-import jakarta.persistence.Convert;
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
-import jakarta.persistence.Table;
+import jakarta.persistence.*;
 import java.time.Year;
 import java.util.Objects;
 import lombok.AllArgsConstructor;
@@ -27,8 +21,12 @@ import org.hibernate.proxy.HibernateProxy;
 public class MainEducation {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "id")
+    @Column(name = "id", nullable = false)
     private Long id;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "cv_id", nullable = false)
+    private Cvs cv;
 
     @Column(name = "sequence_number", nullable = false)
     private Integer sequenceNumber;
