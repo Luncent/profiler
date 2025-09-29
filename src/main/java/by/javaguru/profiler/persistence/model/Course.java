@@ -22,7 +22,7 @@ public class Course {
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "cv_id", nullable = false)
-    private Cvs cv;
+    private CurriculumVitae cv;
 
     @Column(name = "sequence_number", nullable = false)
     private Integer sequenceNumber;
