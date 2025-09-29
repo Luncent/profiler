@@ -1,10 +1,10 @@
 package by.javaguru.profiler.usecasses.impl;
 
 import by.javaguru.profiler.persistence.model.Course;
-import by.javaguru.profiler.persistence.model.Cvs;
+import by.javaguru.profiler.persistence.model.CurriculumVitae;
 import by.javaguru.profiler.persistence.model.MainEducation;
 import by.javaguru.profiler.persistence.repository.CourseRepository;
-import by.javaguru.profiler.persistence.repository.CvsRepository;
+import by.javaguru.profiler.persistence.repository.CurriculumVitaeRepository;
 import by.javaguru.profiler.persistence.repository.MainEducationRepository;
 import by.javaguru.profiler.usecasses.dto.CourseResponseDto;
 import by.javaguru.profiler.usecasses.dto.EducationAndCoursesRequestDto;
@@ -22,7 +22,7 @@ import org.springframework.stereotype.Service;
 public class EducationServiceImp {
 
     private final MainEducationRepository mainEducationRepository;
-    private final CvsRepository cvsRepository;
+    private final CurriculumVitaeRepository cvsRepository;
     private final CourseRepository courseRepository;
     private final MainEducationMapper mainEducationMapper;
     private final CourseMapper courseMapper;
@@ -52,7 +52,7 @@ public class EducationServiceImp {
 
     public void createEducationAndCourse(Long cvId, EducationAndCoursesRequestDto educationAndCoursesDto) {
 
-        Cvs csv = cvsRepository.findById(cvId).orElseThrow(() -> new IllegalStateException("CVid not found"));
+        CurriculumVitae csv = cvsRepository.findById(cvId).orElseThrow(() -> new IllegalStateException("CVid not found"));
 
         List<MainEducation> mainEducationList = educationAndCoursesDto.mainEducation().stream()
                 .map(dto -> {

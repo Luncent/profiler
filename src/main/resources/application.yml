@@ -19,7 +19,7 @@ spring:
     banner-mode: "off"
 
 server:
-  port: 8081
+  port: 8080 # порт не меняем
 
 logging:
   level:

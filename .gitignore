@@ -1,5 +1,6 @@
 .idea/
 .imagestoragedir/
-.target/
+target/
+target/**
 .gitignore
 .README.md
