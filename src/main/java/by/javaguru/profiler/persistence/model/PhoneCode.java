@@ -1,13 +1,6 @@
 package by.javaguru.profiler.persistence.model;
 
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
-import jakarta.persistence.JoinColumn;
-import jakarta.persistence.OneToOne;
-import jakarta.persistence.Table;
+import jakarta.persistence.*;
 import java.util.Objects;
 import lombok.Getter;
 import lombok.Setter;
@@ -26,7 +19,7 @@ public class PhoneCode {
     @Column(name = "code", nullable = false)
     private Integer code;
 
-    @OneToOne
+    @OneToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "country_id", referencedColumnName = "id")
     private Country country;
 

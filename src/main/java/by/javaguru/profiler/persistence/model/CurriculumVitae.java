@@ -69,7 +69,7 @@ public class CurriculumVitae {
     @Column(name = "is_ready_for_remote_work")
     private Boolean isReadyForRemoteWork;
 
-    @OneToOne(cascade = CascadeType.ALL, fetch = FetchType.LAZY)
+    @OneToOne(cascade = CascadeType.ALL, fetch = FetchType.LAZY, orphanRemoval = true)
     @PrimaryKeyJoinColumn
     private Contacts contacts;
 

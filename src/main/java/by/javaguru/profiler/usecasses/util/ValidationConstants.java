@@ -44,4 +44,10 @@ public final class ValidationConstants {
     public static final String REGEXP_VALIDATE_AWARD_DESCRIPTION = "^[a-zA-Z0-9,\\.\\-/:; ]*$";
     public static final String REGEXP_VALIDATE_RECOMMENDATION_FULL_NAME = "^[\\p{IsLatin}\\- ]*$";
     public static final String REGEXP_VALIDATE_RECOMMENDATION_COMPANY_POSITION = "^[\\p{IsLatin}0-9,.\\-/:;'\" ]*$";
+
+    public static final String PHONE_NUMBER_REGEX = "^\\d{9}$";
+    public static final String EMAIL_REGEX = "^[\\w.%+-]+@[\\w.-]+\\.[A-Za-z]{2,}$";
+    public static final String SKYPE_REGEX = "^[a-zA-Z0-9._:-]{1,50}$";
+    public static final String LINKEDIN_REGEX = "^https://www\\.linkedin\\.com/.*$";
+    public static final String PORTFOLIO_REGEX = "^(https?://.+)$";
 }
