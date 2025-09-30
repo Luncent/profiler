@@ -1,6 +1,17 @@
 package by.javaguru.profiler.api.controllers;
 
-import by.javaguru.profiler.api.exception.*;
+import by.javaguru.profiler.api.exception.AboutNotFoundException;
+import by.javaguru.profiler.api.exception.AdditionalInformationExistsException;
+import by.javaguru.profiler.api.exception.AdditionalInformationNotFoundException;
+import by.javaguru.profiler.api.exception.BadRequestException;
+import by.javaguru.profiler.api.exception.ContactsNotFoundException;
+import by.javaguru.profiler.api.exception.CurriculumVitaeNotFoundException;
+import by.javaguru.profiler.api.exception.EmptyFileException;
+import by.javaguru.profiler.api.exception.ErrorResponse;
+import by.javaguru.profiler.api.exception.ImageNotFoundException;
+import by.javaguru.profiler.api.exception.ImageStorageException;
+import by.javaguru.profiler.api.exception.UserProfileNotFoundException;
+import by.javaguru.profiler.api.exception.WrongMediaTypeException;
 import jakarta.validation.ConstraintViolationException;
 import java.time.ZoneId;
 import java.time.ZonedDateTime;
@@ -115,16 +126,6 @@ public class GlobalExceptionHandler {
                 ZonedDateTime.now().withZoneSameInstant(ZoneId.of(EUROPE_MINSK)));
     }
 
-    @ExceptionHandler(AdditionalInformationNotFoundException.class)
-    @ResponseStatus(HttpStatus.NO_CONTENT)
-    public ErrorResponse handleAdditionalInformationNotFoundException(
-            AdditionalInformationNotFoundException exception) {
-        return new ErrorResponse(
-                HttpStatus.NO_CONTENT.value(),
-                exception.getMessage(),
-                ZonedDateTime.now().withZoneSameInstant(ZoneId.of(EUROPE_MINSK)));
-    }
-
     @ExceptionHandler(HttpRequestMethodNotSupportedException.class)
     @ResponseStatus(HttpStatus.METHOD_NOT_ALLOWED)
     public ErrorResponse handleMethodNotAllowedException(HttpRequestMethodNotSupportedException exception) {
@@ -153,6 +154,25 @@ public class GlobalExceptionHandler {
         return new ErrorResponse(
                 HttpStatus.BAD_REQUEST.value(),
                 errors.toString(),
+                ZonedDateTime.now().withZoneSameInstant(ZoneId.of(EUROPE_MINSK)));
+    }
+
+    @ExceptionHandler(AdditionalInformationExistsException.class)
+    @ResponseStatus(HttpStatus.CONFLICT)
+    public ErrorResponse handleAdditionalInformationExistsException(AdditionalInformationExistsException exception) {
+        return new ErrorResponse(
+                HttpStatus.CONFLICT.value(),
+                exception.getMessage(),
+                ZonedDateTime.now().withZoneSameInstant(ZoneId.of(EUROPE_MINSK)));
+    }
+
+    @ExceptionHandler(AdditionalInformationNotFoundException.class)
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public ErrorResponse handleAdditionalInformationNotFoundException(
+            AdditionalInformationNotFoundException exception) {
+        return new ErrorResponse(
+                HttpStatus.NO_CONTENT.value(),
+                "no additional information saved",
                 ZonedDateTime.now().withZoneSameInstant(ZoneId.of(EUROPE_MINSK)));
     }
 

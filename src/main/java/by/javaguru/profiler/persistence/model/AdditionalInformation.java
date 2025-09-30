@@ -37,7 +37,9 @@ public class AdditionalInformation {
     private String hobby;
 
     @ElementCollection
-    @CollectionTable(name = "awards", joinColumns = @JoinColumn(name = "additional_information_id"))
+    @CollectionTable(
+            name = "awards",
+            joinColumns = @JoinColumn(name = "additional_information_id", referencedColumnName = "cv_id"))
     private List<Award> awards = new ArrayList<>();
 
     @Override

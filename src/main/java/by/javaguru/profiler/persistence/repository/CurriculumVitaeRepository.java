@@ -9,6 +9,8 @@ import by.javaguru.profiler.persistence.model.Recommendation;
 import by.javaguru.profiler.persistence.model.Skill;
 import java.util.List;
 import org.springframework.data.jpa.repository.EntityGraph;
+
+import org.springframework.data.jpa.repository.EntityGraph;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
@@ -46,6 +48,9 @@ public interface CurriculumVitaeRepository extends JpaRepository<CurriculumVitae
 
     @Query("SELECT c.recommendations FROM CurriculumVitae c WHERE c.uuid = ?1")
     List<Recommendation> findAllRecommendationsByCvUuid(String cvUuid);
+
+    @EntityGraph(attributePaths = "additionalInformation")
+    CurriculumVitae getWithAdditionalInformationByUuid(@Param("uuid") String uuid);
 
     @Query("SELECT c.id FROM CurriculumVitae c WHERE c.uuid = ?1")
     Long findIdByCVUuid(String cvUuid);
