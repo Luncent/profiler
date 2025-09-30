@@ -15,6 +15,8 @@ import java.util.Random;
 import java.util.UUID;
 import java.util.stream.Stream;
 
+import static by.javaguru.profiler.util.AdditionalInformationTestData.createValidAdditionalInformation;
+
 public class CurriculumVitaeTestData {
 
     public static final String CVS_URL_TEMPLATE = "/api/v1/cvs";
@@ -153,6 +155,7 @@ public class CurriculumVitaeTestData {
         curriculumVitae.setCity(CITY);
         curriculumVitae.setIsReadyToRelocate(IS_READY_TO_RELOCATE);
         curriculumVitae.setIsReadyForRemoteWork(IS_READY_FOR_REMOTE_WORK);
+        curriculumVitae.setAdditionalInformation(createValidAdditionalInformation());
         curriculumVitae.setStatus(getCvStatusByName());
         return curriculumVitae;
     }

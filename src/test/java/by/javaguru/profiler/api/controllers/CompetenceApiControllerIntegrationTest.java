@@ -1,8 +1,5 @@
 package by.javaguru.profiler.api.controllers;
 
-import static org.assertj.core.api.Assertions.assertThat;
-import static org.junit.jupiter.api.Assertions.assertEquals;
-
 import by.javaguru.profiler.MysqlSQLTestContainerExtension;
 import by.javaguru.profiler.usecasses.dto.CompetenceRequestDto;
 import by.javaguru.profiler.usecasses.dto.CompetenceResponseDto;
@@ -21,6 +18,9 @@ import org.springframework.test.context.jdbc.Sql;
 import org.springframework.test.context.jdbc.SqlGroup;
 import org.springframework.test.context.jdbc.SqlMergeMode;
 import org.springframework.test.context.jdbc.SqlMergeMode.MergeMode;
+
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 
 @SqlGroup({
     @Sql(scripts = "classpath:testdata/add_cvs.sql", executionPhase = Sql.ExecutionPhase.BEFORE_TEST_METHOD),

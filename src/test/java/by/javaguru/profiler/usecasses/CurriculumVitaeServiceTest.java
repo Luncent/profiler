@@ -5,7 +5,6 @@ import static by.javaguru.profiler.util.CvLanguageTestData.createCvLanguage;
 import static by.javaguru.profiler.util.MainEducationTestData.createMainEducation;
 import static by.javaguru.profiler.util.SkillTestData.createSkill;
 import static org.junit.jupiter.api.Assertions.*;
-import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.*;
 
 import by.javaguru.profiler.persistence.model.Course;
