@@ -2,13 +2,19 @@ package by.javaguru.profiler.api.controllers;
 
 import static by.javaguru.profiler.util.ContactsTestData.CONTACTS_URL_TEMPLATE;
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.mockito.ArgumentMatchers.*;
 import static org.mockito.ArgumentMatchers.any;
-import static org.mockito.Mockito.*;
-import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
+import static org.mockito.ArgumentMatchers.eq;
+import static org.mockito.Mockito.doThrow;
+import static org.mockito.Mockito.never;
+import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.when;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
+import by.javaguru.profiler.MockMvcTest;
 import by.javaguru.profiler.api.exception.BadRequestException;
 import by.javaguru.profiler.api.exception.ContactsNotFoundException;
 import by.javaguru.profiler.usecasses.CurriculumVitaeService;
@@ -22,30 +28,26 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockito.Mockito;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
-import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
-import org.springframework.boot.test.mock.mockito.MockBean;
 import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.MvcResult;
 
-@WebMvcTest(controllers = ContactsApiController.class)
-@AutoConfigureMockMvc(addFilters = false)
+@MockMvcTest
 class ContactsApiControllerTest {
 
     @Autowired
     private MockMvc mockMvc;
 
-    @MockBean
-    private ContactsServiceImpl contactsService;
-
     @Autowired
     private ObjectMapper objectMapper;
 
-    @MockBean
+    @Autowired
+    private ContactsServiceImpl contactsService;
+
+    @Autowired
     private CurriculumVitaeService curriculumVitaeService;
 
-    @MockBean
+    @Autowired
     private PhoneCodeService phoneCodeService;
 
     private ContactsRequestDto requestDto;

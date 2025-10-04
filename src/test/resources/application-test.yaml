@@ -1,0 +1,4 @@
+logging:
+  level:
+    org.springframework.test.context.cache: DEBUG
+    liquibase: OFF

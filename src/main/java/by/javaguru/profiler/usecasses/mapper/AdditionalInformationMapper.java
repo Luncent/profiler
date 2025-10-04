@@ -11,9 +11,7 @@ import org.mapstruct.Mapping;
 import org.mapstruct.MappingTarget;
 import org.mapstruct.NullValuePropertyMappingStrategy;
 
-@Mapper(
-        componentModel = SPRING,
-        builder = @Builder(disableBuilder = true))
+@Mapper(componentModel = SPRING, builder = @Builder(disableBuilder = true))
 public interface AdditionalInformationMapper {
 
     @Mapping(target = "id", ignore = true)

@@ -5,6 +5,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultHandlers.
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
+import by.javaguru.profiler.MockMvcTest;
 import by.javaguru.profiler.api.exception.EmptyFileException;
 import by.javaguru.profiler.api.exception.ImageNotFoundException;
 import by.javaguru.profiler.api.exception.ImageStorageException;
@@ -20,18 +21,16 @@ import java.io.InputStream;
 import org.junit.jupiter.api.Test;
 import org.mockito.MockedStatic;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
-import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
-import org.springframework.boot.test.mock.mockito.MockBean;
 import org.springframework.http.HttpMethod;
 import org.springframework.http.MediaType;
 import org.springframework.mock.web.MockMultipartFile;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.request.MockMvcRequestBuilders;
 
-@WebMvcTest(controllers = ImageApiController.class)
-@AutoConfigureMockMvc(addFilters = false)
+@MockMvcTest
 class ImageApiControllerTest {
+
+    private static final String USERNAME = "username";
 
     @Autowired
     private MockMvc mockMvc;
@@ -39,13 +38,11 @@ class ImageApiControllerTest {
     @Autowired
     private ObjectMapper objectMapper;
 
-    @MockBean
+    @Autowired
     private ImageService imageService;
 
-    @MockBean
+    @Autowired
     private AuthService authService;
-
-    private static final String USERNAME = "username";
 
     @Test
     void shouldReturn201WhenUploadImageSuccessfully() throws Exception {

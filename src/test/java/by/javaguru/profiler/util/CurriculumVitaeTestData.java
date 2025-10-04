@@ -1,5 +1,7 @@
 package by.javaguru.profiler.util;
 
+import static by.javaguru.profiler.util.AdditionalInformationTestData.createValidAdditionalInformation;
+
 import by.javaguru.profiler.persistence.model.Country;
 import by.javaguru.profiler.persistence.model.CurriculumVitae;
 import by.javaguru.profiler.persistence.model.CvStatus;
@@ -14,8 +16,6 @@ import java.util.Map;
 import java.util.Random;
 import java.util.UUID;
 import java.util.stream.Stream;
-
-import static by.javaguru.profiler.util.AdditionalInformationTestData.createValidAdditionalInformation;
 
 public class CurriculumVitaeTestData {
 

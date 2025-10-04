@@ -9,11 +9,10 @@ import org.hibernate.validator.constraints.Length;
 
 @Builder(setterPrefix = "with")
 public record AboutRequestDto(
-        @NotNull(message = "Description must not be null")
-        @Pattern(regexp = ValidationConstants.REGEXP_VALIDATE_SIXTH_PAGE_TEXT_FIELDS, message = "Invalid description")
-        @Length(max = 450, message = "Description is too long, the max number of symbols is 450")
-        @Schema(defaultValue = "Description", description = "Description")
-        String description,
-        @Length(max = 255, message = "Self Presentation URL is too long, the max number of symbols is 255")
-        @Schema(defaultValue = "http://example.com/link", description = "Self Presentation URL")
-        String selfPresentation) {}
+        @NotNull(message = "Description must not be null") @Pattern(
+                        regexp = ValidationConstants.REGEXP_VALIDATE_SIXTH_PAGE_TEXT_FIELDS,
+                        message = "Invalid description")
+                @Length(max = 450, message = "Description is too long, the max number of symbols is 450") @Schema(defaultValue = "Description", description = "Description")
+                String description,
+        @Length(max = 255, message = "Self Presentation URL is too long, the max number of symbols is 255") @Schema(defaultValue = "http://example.com/link", description = "Self Presentation URL")
+                String selfPresentation) {}

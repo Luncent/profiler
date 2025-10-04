@@ -1,18 +1,5 @@
 package by.javaguru.profiler.api.controllers;
 
-import by.javaguru.profiler.api.exception.AdditionalInformationExistsException;
-import by.javaguru.profiler.api.exception.AdditionalInformationNotFoundException;
-import by.javaguru.profiler.usecasses.AdditionalInformationService;
-import by.javaguru.profiler.usecasses.CurriculumVitaeService;
-import by.javaguru.profiler.usecasses.dto.AdditionalInformationDto;
-import com.fasterxml.jackson.databind.ObjectMapper;
-import org.junit.jupiter.api.Test;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
-import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
-import org.springframework.boot.test.mock.mockito.MockBean;
-import org.springframework.test.web.servlet.MockMvc;
-
 import static by.javaguru.profiler.util.AdditionalInformationTestData.CV_ADDITIONAL_INFO_URL_TEMPLATE;
 import static by.javaguru.profiler.util.AdditionalInformationTestData.createNotValidAdditionalInformationDto;
 import static by.javaguru.profiler.util.AdditionalInformationTestData.createValidAdditionalInformationDto;
@@ -26,8 +13,18 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultHandlers.print;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
-@WebMvcTest(controllers = AdditionalInformationApiController.class)
-@AutoConfigureMockMvc
+import by.javaguru.profiler.MockMvcTest;
+import by.javaguru.profiler.api.exception.AdditionalInformationExistsException;
+import by.javaguru.profiler.api.exception.AdditionalInformationNotFoundException;
+import by.javaguru.profiler.usecasses.AdditionalInformationService;
+import by.javaguru.profiler.usecasses.CurriculumVitaeService;
+import by.javaguru.profiler.usecasses.dto.AdditionalInformationDto;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.test.web.servlet.MockMvc;
+
+@MockMvcTest
 public class AdditionalInformationAPIControllerTest {
 
     @Autowired
@@ -36,10 +33,10 @@ public class AdditionalInformationAPIControllerTest {
     @Autowired
     private ObjectMapper objectMapper;
 
-    @MockBean
+    @Autowired
     private AdditionalInformationService additionalInformationService;
 
-    @MockBean
+    @Autowired
     private CurriculumVitaeService curriculumVitaeService;
 
     @Test
@@ -70,7 +67,9 @@ public class AdditionalInformationAPIControllerTest {
         AdditionalInformationDto dto = createValidAdditionalInformationDto();
 
         doReturn(true).when(curriculumVitaeService).isCurriculumVitaeExists(CV_UUID);
-        doThrow(AdditionalInformationExistsException.class).when(additionalInformationService).save(dto, CV_UUID);
+        doThrow(AdditionalInformationExistsException.class)
+                .when(additionalInformationService)
+                .save(dto, CV_UUID);
 
         mockMvc.perform(post(CV_ADDITIONAL_INFO_URL_TEMPLATE)
                         .contentType(APPLICATION_JSON)
@@ -121,7 +120,9 @@ public class AdditionalInformationAPIControllerTest {
         AdditionalInformationDto dto = createValidAdditionalInformationDto();
 
         doReturn(true).when(curriculumVitaeService).isCurriculumVitaeExists(CV_UUID);
-        doThrow(AdditionalInformationNotFoundException.class).when(additionalInformationService).update(dto, CV_UUID);
+        doThrow(AdditionalInformationNotFoundException.class)
+                .when(additionalInformationService)
+                .update(dto, CV_UUID);
 
         mockMvc.perform(put(CV_ADDITIONAL_INFO_URL_TEMPLATE)
                         .contentType(APPLICATION_JSON)
@@ -144,13 +145,11 @@ public class AdditionalInformationAPIControllerTest {
                 .andExpect(status().isOk());
     }
 
-
     @Test
     void shouldReturn404WhenGetAndCVNotFound() throws Exception {
         doReturn(false).when(curriculumVitaeService).isCurriculumVitaeExists(CV_UUID);
 
-        mockMvc.perform(get(CV_ADDITIONAL_INFO_URL_TEMPLATE)
-                        .contentType(APPLICATION_JSON))
+        mockMvc.perform(get(CV_ADDITIONAL_INFO_URL_TEMPLATE).contentType(APPLICATION_JSON))
                 .andDo(print())
                 .andExpect(status().isNotFound());
     }
@@ -158,10 +157,11 @@ public class AdditionalInformationAPIControllerTest {
     @Test
     void shouldReturn204WhenGetAndAdditionalInfoNotSavedBefore() throws Exception {
         doReturn(true).when(curriculumVitaeService).isCurriculumVitaeExists(CV_UUID);
-        doThrow(AdditionalInformationNotFoundException.class).when(additionalInformationService).findByCvUuid(CV_UUID);
+        doThrow(AdditionalInformationNotFoundException.class)
+                .when(additionalInformationService)
+                .findByCvUuid(CV_UUID);
 
-        mockMvc.perform(get(CV_ADDITIONAL_INFO_URL_TEMPLATE)
-                        .contentType(APPLICATION_JSON))
+        mockMvc.perform(get(CV_ADDITIONAL_INFO_URL_TEMPLATE).contentType(APPLICATION_JSON))
                 .andDo(print())
                 .andExpect(status().isNoContent());
     }
@@ -173,10 +173,8 @@ public class AdditionalInformationAPIControllerTest {
         doReturn(true).when(curriculumVitaeService).isCurriculumVitaeExists(CV_UUID);
         doReturn(dto).when(additionalInformationService).findByCvUuid(CV_UUID);
 
-        mockMvc.perform(get(CV_ADDITIONAL_INFO_URL_TEMPLATE)
-                        .contentType(APPLICATION_JSON))
+        mockMvc.perform(get(CV_ADDITIONAL_INFO_URL_TEMPLATE).contentType(APPLICATION_JSON))
                 .andDo(print())
                 .andExpect(status().isOk());
     }
-
 }

@@ -6,6 +6,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultHandlers.
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
+import by.javaguru.profiler.MockMvcTest;
 import by.javaguru.profiler.usecasses.PositionService;
 import by.javaguru.profiler.usecasses.dto.PositionDto;
 import by.javaguru.profiler.util.PositionTestData;
@@ -13,25 +14,21 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import java.util.List;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
-import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
-import org.springframework.boot.test.mock.mockito.MockBean;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.MvcResult;
 import org.springframework.test.web.servlet.request.MockMvcRequestBuilders;
 
-@WebMvcTest(controllers = PositionApiController.class)
-@AutoConfigureMockMvc(addFilters = false)
+@MockMvcTest
 class PositionApiControllerTest {
 
     @Autowired
     private MockMvc mockMvc;
 
-    @MockBean
-    private PositionService positionService;
-
     @Autowired
     private ObjectMapper objectMapper;
+
+    @Autowired
+    private PositionService positionService;
 
     @Test
     void shouldReturn200WhenGettingPositionsList() throws Exception {
