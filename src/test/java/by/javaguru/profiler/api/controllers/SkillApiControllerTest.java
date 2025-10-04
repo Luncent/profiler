@@ -7,6 +7,7 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
+import by.javaguru.profiler.MockMvcTest;
 import by.javaguru.profiler.usecasses.PositionService;
 import by.javaguru.profiler.usecasses.SkillService;
 import by.javaguru.profiler.usecasses.dto.SkillResponseDto;
@@ -20,17 +21,16 @@ import org.jetbrains.annotations.NotNull;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
-import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
-import org.springframework.boot.test.mock.mockito.MockBean;
 import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.MvcResult;
 import org.springframework.test.web.servlet.result.MockMvcResultMatchers;
 
-@WebMvcTest(controllers = SkillApiController.class)
-@AutoConfigureMockMvc(addFilters = false)
+@MockMvcTest
 class SkillApiControllerTest {
+
+    public static final String SKILLS_URL_TEMPLATE = "/api/v1/skills";
+    private final String REQUEST_PARAM = "position_id";
 
     @Autowired
     private MockMvc mockMvc;
@@ -38,14 +38,11 @@ class SkillApiControllerTest {
     @Autowired
     private ObjectMapper objectMapper;
 
-    @MockBean
+    @Autowired
     private PositionService positionService;
 
-    @MockBean
+    @Autowired
     private SkillService skillService;
-
-    public static final String SKILLS_URL_TEMPLATE = "/api/v1/skills";
-    private final String REQUEST_PARAM = "position_id";
 
     @Test
     void shouldReturn200WhenGetListOfSkills() throws Exception {

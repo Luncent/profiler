@@ -16,7 +16,7 @@ spring:
     deserialization:
       fail-on-unknown-properties: true
   main:
-    banner-mode: "off"
+    banner-mode: off
 
 server:
   port: 8080 # порт не меняем

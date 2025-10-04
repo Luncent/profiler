@@ -1,9 +1,12 @@
 package by.javaguru.profiler.api.controllers;
 
-import static org.mockito.Mockito.*;
+import static org.mockito.Mockito.times;
+import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.when;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
+import by.javaguru.profiler.MockMvcTest;
 import by.javaguru.profiler.usecasses.CountryService;
 import by.javaguru.profiler.usecasses.CurriculumVitaeService;
 import by.javaguru.profiler.usecasses.ImageValidationService;
@@ -16,37 +19,12 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import java.util.List;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
-import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
-import org.springframework.boot.test.mock.mockito.MockBean;
 import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.request.MockMvcRequestBuilders;
 
-@WebMvcTest(controllers = CurriculumVitaeApiController.class)
-@AutoConfigureMockMvc(addFilters = false)
+@MockMvcTest
 class CurriculumVitaeApiControllerTest {
-
-    @Autowired
-    private MockMvc mockMvc;
-
-    @Autowired
-    private ObjectMapper objectMapper;
-
-    @MockBean
-    private CurriculumVitaeService curriculumVitaeService;
-
-    @MockBean
-    private AuthService authService;
-
-    @MockBean
-    private ImageValidationService imageValidationService;
-
-    @MockBean
-    private CountryService countryService;
-
-    @MockBean
-    private PositionService positionService;
 
     private static final String INVALID_NAME = "Invalid Namenamenamenamenamenamenamenamenamenamename";
     private static final String INVALID_SURNAME = "Invalid Surnamenamenamenamenamenamenamenamenamename";
@@ -56,6 +34,27 @@ class CurriculumVitaeApiControllerTest {
     private static final CurriculumVitaeResponseDto CURRICULUM_VITAE_RESPONSE_DTO =
             CurriculumVitaeTestData.getCvResponseDtoByCvRequestDto(CURRICULUM_VITAE_REQUEST_DTO)
                     .build();
+
+    @Autowired
+    private MockMvc mockMvc;
+
+    @Autowired
+    private ObjectMapper objectMapper;
+
+    @Autowired
+    private ImageValidationService imageValidationService;
+
+    @Autowired
+    private CountryService countryService;
+
+    @Autowired
+    private PositionService positionService;
+
+    @Autowired
+    private CurriculumVitaeService curriculumVitaeService;
+
+    @Autowired
+    private AuthService authService;
 
     @Test
     void shouldReturn400WhenSavePersonalInfoSectionIfImageUuidNotBelongsToUser() throws Exception {

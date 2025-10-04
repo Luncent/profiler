@@ -31,7 +31,8 @@ public class AdditionalInformationApiController {
     @PostMapping
     @Operation(summary = "Save additional information")
     public ResponseEntity<AdditionalInformationDto> save(
-            @RequestBody @Valid AdditionalInformationDto additionalInformationDto, @PathVariable(name = "uuid") @IsCvExists String uuid) {
+            @RequestBody @Valid AdditionalInformationDto additionalInformationDto,
+            @PathVariable(name = "uuid") @IsCvExists String uuid) {
         return new ResponseEntity<>(
                 additionalInformationService.save(additionalInformationDto, uuid), HttpStatus.CREATED);
     }
@@ -39,9 +40,9 @@ public class AdditionalInformationApiController {
     @PutMapping
     @Operation(summary = "Update additional information")
     public ResponseEntity<AdditionalInformationDto> update(
-            @RequestBody @Valid AdditionalInformationDto additionalInformationDto, @PathVariable(name = "uuid") @IsCvExists String uuid) {
-        return new ResponseEntity<>(
-                additionalInformationService.update(additionalInformationDto, uuid), HttpStatus.OK);
+            @RequestBody @Valid AdditionalInformationDto additionalInformationDto,
+            @PathVariable(name = "uuid") @IsCvExists String uuid) {
+        return new ResponseEntity<>(additionalInformationService.update(additionalInformationDto, uuid), HttpStatus.OK);
     }
 
     @GetMapping

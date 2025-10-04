@@ -52,7 +52,8 @@ public class EducationServiceImp {
 
     public void createEducationAndCourse(Long cvId, EducationAndCoursesRequestDto educationAndCoursesDto) {
 
-        CurriculumVitae csv = cvsRepository.findById(cvId).orElseThrow(() -> new IllegalStateException("CVid not found"));
+        CurriculumVitae csv =
+                cvsRepository.findById(cvId).orElseThrow(() -> new IllegalStateException("CVid not found"));
 
         List<MainEducation> mainEducationList = educationAndCoursesDto.mainEducation().stream()
                 .map(dto -> {

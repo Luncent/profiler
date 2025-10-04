@@ -2,11 +2,16 @@ package by.javaguru.profiler.api.controllers;
 
 import static org.hamcrest.Matchers.containsString;
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.mockito.Mockito.*;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.argThat;
+import static org.mockito.Mockito.times;
+import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.when;
 import static org.springframework.test.web.servlet.result.MockMvcResultHandlers.print;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
+import by.javaguru.profiler.MockMvcTest;
 import by.javaguru.profiler.persistence.model.LanguageProficiencyEnum;
 import by.javaguru.profiler.usecasses.CompetenceService;
 import by.javaguru.profiler.usecasses.CurriculumVitaeService;
@@ -24,34 +29,29 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.EnumSource;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
-import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
-import org.springframework.boot.test.mock.mockito.MockBean;
 import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.MvcResult;
 import org.springframework.test.web.servlet.request.MockMvcRequestBuilders;
 
-@WebMvcTest(controllers = CompetenceApiController.class)
-@AutoConfigureMockMvc(addFilters = false)
+@MockMvcTest
 class CompetenceApiControllerTest {
-
     @Autowired
     private MockMvc mockMvc;
 
     @Autowired
     private ObjectMapper objectMapper;
 
-    @MockBean
+    @Autowired
     private CompetenceService competenceService;
 
-    @MockBean
+    @Autowired
     private LanguageService languageService;
 
-    @MockBean
+    @Autowired
     private SkillService skillService;
 
-    @MockBean
+    @Autowired
     private CurriculumVitaeService curriculumVitaeService;
 
     @Test

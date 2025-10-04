@@ -6,6 +6,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultHandlers.
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
+import by.javaguru.profiler.MockMvcTest;
 import by.javaguru.profiler.usecasses.InstitutionService;
 import by.javaguru.profiler.usecasses.dto.InstitutionRequestDto;
 import by.javaguru.profiler.usecasses.dto.InstitutionResponseDto;
@@ -14,27 +15,23 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import java.util.List;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
-import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
-import org.springframework.boot.test.mock.mockito.MockBean;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.MvcResult;
 import org.springframework.test.web.servlet.request.MockMvcRequestBuilders;
 
-@WebMvcTest(controllers = InstitutionApiController.class)
-@AutoConfigureMockMvc(addFilters = false)
+@MockMvcTest
 class InstitutionApiControllerTest {
+
+    private static final InstitutionRequestDto CORRECT_INSTITUTION = new InstitutionRequestDto("BSUIR");
 
     @Autowired
     private MockMvc mockMvc;
 
-    @MockBean
-    private InstitutionService institutionService;
-
     @Autowired
     private ObjectMapper objectMapper;
 
-    private static final InstitutionRequestDto CORRECT_INSTITUTION = new InstitutionRequestDto("BSUIR");
+    @Autowired
+    private InstitutionService institutionService;
 
     @Test
     void shouldReturn200WhenGettingInstitutionsList() throws Exception {

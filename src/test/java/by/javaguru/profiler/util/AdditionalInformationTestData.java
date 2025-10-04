@@ -4,7 +4,6 @@ import by.javaguru.profiler.persistence.model.AdditionalInformation;
 import by.javaguru.profiler.persistence.model.Award;
 import by.javaguru.profiler.usecasses.dto.AdditionalInformationDto;
 import by.javaguru.profiler.usecasses.dto.AwardDto;
-
 import java.time.YearMonth;
 import java.util.List;
 import java.util.stream.Collectors;

@@ -1,5 +1,15 @@
 package by.javaguru.profiler.api.controllers;
 
+import static by.javaguru.profiler.util.AboutTestData.ABOUT_URL_TEMPLATE;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.eq;
+import static org.mockito.Mockito.*;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
+
+import by.javaguru.profiler.MockMvcTest;
 import by.javaguru.profiler.api.exception.AboutNotFoundException;
 import by.javaguru.profiler.api.exception.BadRequestException;
 import by.javaguru.profiler.usecasses.AboutService;
@@ -12,37 +22,24 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockito.Mockito;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
-import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
-import org.springframework.boot.test.mock.mockito.MockBean;
 import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.MvcResult;
 
-import static by.javaguru.profiler.util.AboutTestData.ABOUT_URL_TEMPLATE;
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.mockito.ArgumentMatchers.any;
-import static org.mockito.ArgumentMatchers.eq;
-import static org.mockito.Mockito.*;
-import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
-import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
-import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
-
-@WebMvcTest(controllers = AboutApiController.class)
-@AutoConfigureMockMvc(addFilters = false)
+@MockMvcTest
 class AboutApiControllerTest {
 
     @Autowired
     private MockMvc mockMvc;
 
-    @MockBean
-    private AboutService aboutService;
-
-    @MockBean
-    private CurriculumVitaeService curriculumVitaeService;
-
     @Autowired
     private ObjectMapper objectMapper;
+
+    @Autowired
+    private AboutService aboutService;
+
+    @Autowired
+    private CurriculumVitaeService curriculumVitaeService;
 
     private AboutRequestDto requestDto;
     private AboutResponseDto responseDto;

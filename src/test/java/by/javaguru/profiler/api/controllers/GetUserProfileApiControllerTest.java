@@ -4,6 +4,7 @@ import static org.mockito.Mockito.when;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
+import by.javaguru.profiler.MockMvcTest;
 import by.javaguru.profiler.usecasses.UserProfileService;
 import by.javaguru.profiler.usecasses.dto.UserProfileDto;
 import by.javaguru.profiler.usecasses.dto.UserProfileResponseDto;
@@ -14,17 +15,16 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import org.hamcrest.core.Is;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
-import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
-import org.springframework.boot.test.mock.mockito.MockBean;
 import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.result.MockMvcResultMatchers;
 
-@WebMvcTest(controllers = UserProfileApiController.class)
-@AutoConfigureMockMvc(addFilters = false)
+@MockMvcTest
 class GetUserProfileApiControllerTest {
+
     private static final String USERNAME = "User";
+
+    private static final String USER_PROFILE_URL_TEMPLATE = "/api/v1/profile";
 
     @Autowired
     private MockMvc mockMvc;
@@ -32,13 +32,11 @@ class GetUserProfileApiControllerTest {
     @Autowired
     private ObjectMapper objectMapper;
 
-    @MockBean
+    @Autowired
     private UserProfileService profileService;
 
-    @MockBean
+    @Autowired
     private AuthService authService;
-
-    private static final String USER_PROFILE_URL_TEMPLATE = "/api/v1/profile";
 
     @Test
     void shouldReturn200WhenGetValidInputUserProfile() throws Exception {

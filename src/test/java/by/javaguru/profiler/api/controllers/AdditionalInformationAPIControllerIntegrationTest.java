@@ -1,5 +1,12 @@
 package by.javaguru.profiler.api.controllers;
 
+import static by.javaguru.profiler.util.AdditionalInformationTestData.CV_ADDITIONAL_INFO_URL_TEMPLATE;
+import static by.javaguru.profiler.util.AdditionalInformationTestData.createNotValidAdditionalInformationDto;
+import static by.javaguru.profiler.util.AdditionalInformationTestData.createValidAdditionalInformationDto;
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.springframework.test.context.jdbc.Sql.ExecutionPhase.AFTER_TEST_METHOD;
+import static org.springframework.test.context.jdbc.Sql.ExecutionPhase.BEFORE_TEST_METHOD;
+
 import by.javaguru.profiler.MysqlSQLTestContainerExtension;
 import by.javaguru.profiler.api.exception.ErrorResponse;
 import by.javaguru.profiler.usecasses.dto.AdditionalInformationDto;
@@ -17,19 +24,13 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.test.context.jdbc.Sql;
 import org.springframework.test.context.jdbc.SqlGroup;
 
-import static by.javaguru.profiler.util.AdditionalInformationTestData.CV_ADDITIONAL_INFO_URL_TEMPLATE;
-import static by.javaguru.profiler.util.AdditionalInformationTestData.createNotValidAdditionalInformationDto;
-import static by.javaguru.profiler.util.AdditionalInformationTestData.createValidAdditionalInformationDto;
-import static org.assertj.core.api.Assertions.assertThat;
-import static org.springframework.test.context.jdbc.Sql.ExecutionPhase.AFTER_TEST_METHOD;
-import static org.springframework.test.context.jdbc.Sql.ExecutionPhase.BEFORE_TEST_METHOD;
-
 @ExtendWith({MysqlSQLTestContainerExtension.class})
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
 public class AdditionalInformationAPIControllerIntegrationTest {
 
     @Autowired
     private TestRestTemplate restTemplate;
+
     @Autowired
     private ObjectMapper objectMapper;
 
@@ -61,9 +62,9 @@ public class AdditionalInformationAPIControllerIntegrationTest {
 
     @Test
     @SqlGroup({
-            @Sql(scripts = "classpath:testdata/add_cvs.sql", executionPhase = BEFORE_TEST_METHOD),
-            @Sql(scripts = "classpath:testdata/add_additional_information_data.sql", executionPhase = BEFORE_TEST_METHOD),
-            @Sql(scripts = "classpath:testdata/clear_cvs_with_additional_info_data.sql", executionPhase = AFTER_TEST_METHOD)
+        @Sql(scripts = "classpath:testdata/add_cvs.sql", executionPhase = BEFORE_TEST_METHOD),
+        @Sql(scripts = "classpath:testdata/add_additional_information_data.sql", executionPhase = BEFORE_TEST_METHOD),
+        @Sql(scripts = "classpath:testdata/clear_cvs_with_additional_info_data.sql", executionPhase = AFTER_TEST_METHOD)
     })
     void shouldReturn409AndJsonContentTypeWhenCreateAndInfoAlreadyExists() throws Exception {
         AdditionalInformationDto dto = createValidAdditionalInformationDto();
@@ -79,8 +80,8 @@ public class AdditionalInformationAPIControllerIntegrationTest {
 
     @Test
     @SqlGroup({
-            @Sql(scripts = "classpath:testdata/add_cvs.sql", executionPhase = BEFORE_TEST_METHOD),
-            @Sql(scripts = "classpath:testdata/clear_cvs_with_additional_info_data.sql", executionPhase = AFTER_TEST_METHOD)
+        @Sql(scripts = "classpath:testdata/add_cvs.sql", executionPhase = BEFORE_TEST_METHOD),
+        @Sql(scripts = "classpath:testdata/clear_cvs_with_additional_info_data.sql", executionPhase = AFTER_TEST_METHOD)
     })
     void shouldReturn201AndJsonContentTypeAndResponseAsExpectedWhenCreateSuccessful() throws Exception {
         AdditionalInformationDto dto = createValidAdditionalInformationDto();
@@ -126,10 +127,10 @@ public class AdditionalInformationAPIControllerIntegrationTest {
 
     @Test
     @SqlGroup({
-            @Sql(scripts = "classpath:testdata/add_cvs.sql", executionPhase = BEFORE_TEST_METHOD),
-            @Sql(scripts = "classpath:testdata/clear_cvs_with_additional_info_data.sql", executionPhase = AFTER_TEST_METHOD)
+        @Sql(scripts = "classpath:testdata/add_cvs.sql", executionPhase = BEFORE_TEST_METHOD),
+        @Sql(scripts = "classpath:testdata/clear_cvs_with_additional_info_data.sql", executionPhase = AFTER_TEST_METHOD)
     })
-    void shouldReturn204AndResponseHasNoContentWhenUpdateUnsavedInfo(){
+    void shouldReturn204AndResponseHasNoContentWhenUpdateUnsavedInfo() {
         AdditionalInformationDto dto = createValidAdditionalInformationDto();
         HttpEntity<AdditionalInformationDto> httpRequest = new HttpEntity<>(dto);
 
@@ -143,9 +144,9 @@ public class AdditionalInformationAPIControllerIntegrationTest {
 
     @Test
     @SqlGroup({
-            @Sql(scripts = "classpath:testdata/add_cvs.sql", executionPhase = BEFORE_TEST_METHOD),
-            @Sql(scripts = "classpath:testdata/add_additional_information_data.sql", executionPhase = BEFORE_TEST_METHOD),
-            @Sql(scripts = "classpath:testdata/clear_cvs_with_additional_info_data.sql", executionPhase = AFTER_TEST_METHOD)
+        @Sql(scripts = "classpath:testdata/add_cvs.sql", executionPhase = BEFORE_TEST_METHOD),
+        @Sql(scripts = "classpath:testdata/add_additional_information_data.sql", executionPhase = BEFORE_TEST_METHOD),
+        @Sql(scripts = "classpath:testdata/clear_cvs_with_additional_info_data.sql", executionPhase = AFTER_TEST_METHOD)
     })
     void shouldReturn200AndJsonContentTypeAndResponseAsExpectedWhenUpdateSuccessful() throws Exception {
         AdditionalInformationDto dto = createValidAdditionalInformationDto();
@@ -164,9 +165,8 @@ public class AdditionalInformationAPIControllerIntegrationTest {
 
     @Test
     void shouldReturn404AndJsonContentTypeWhenGetAndCvNotFound() {
-        ResponseEntity<ErrorResponse> response = restTemplate.exchange(
-                CV_ADDITIONAL_INFO_URL_TEMPLATE, HttpMethod.GET,
-                null, ErrorResponse.class);
+        ResponseEntity<ErrorResponse> response =
+                restTemplate.exchange(CV_ADDITIONAL_INFO_URL_TEMPLATE, HttpMethod.GET, null, ErrorResponse.class);
 
         assertThat(response.getStatusCode()).isEqualTo(HttpStatus.NOT_FOUND);
         assertThat(response.getHeaders().getContentType()).isEqualTo(MediaType.APPLICATION_JSON);
@@ -174,13 +174,12 @@ public class AdditionalInformationAPIControllerIntegrationTest {
 
     @Test
     @SqlGroup({
-            @Sql(scripts = "classpath:testdata/add_cvs.sql", executionPhase = BEFORE_TEST_METHOD),
-            @Sql(scripts = "classpath:testdata/clear_cvs_with_additional_info_data.sql", executionPhase = AFTER_TEST_METHOD)
+        @Sql(scripts = "classpath:testdata/add_cvs.sql", executionPhase = BEFORE_TEST_METHOD),
+        @Sql(scripts = "classpath:testdata/clear_cvs_with_additional_info_data.sql", executionPhase = AFTER_TEST_METHOD)
     })
-    void shouldReturn204AndResponseHasNoContentWhenGetUnsavedInfo(){
+    void shouldReturn204AndResponseHasNoContentWhenGetUnsavedInfo() {
         ResponseEntity<AdditionalInformationDto> response = restTemplate.exchange(
-                CV_ADDITIONAL_INFO_URL_TEMPLATE, HttpMethod.GET,
-                null, AdditionalInformationDto.class);
+                CV_ADDITIONAL_INFO_URL_TEMPLATE, HttpMethod.GET, null, AdditionalInformationDto.class);
 
         assertThat(response.getStatusCode()).isEqualTo(HttpStatus.NO_CONTENT);
         assertThat(response.getBody()).isNull();
@@ -188,14 +187,13 @@ public class AdditionalInformationAPIControllerIntegrationTest {
 
     @Test
     @SqlGroup({
-            @Sql(scripts = "classpath:testdata/add_cvs.sql", executionPhase = BEFORE_TEST_METHOD),
-            @Sql(scripts = "classpath:testdata/add_additional_information_data.sql", executionPhase = BEFORE_TEST_METHOD),
-            @Sql(scripts = "classpath:testdata/clear_cvs_with_additional_info_data.sql", executionPhase = AFTER_TEST_METHOD)
+        @Sql(scripts = "classpath:testdata/add_cvs.sql", executionPhase = BEFORE_TEST_METHOD),
+        @Sql(scripts = "classpath:testdata/add_additional_information_data.sql", executionPhase = BEFORE_TEST_METHOD),
+        @Sql(scripts = "classpath:testdata/clear_cvs_with_additional_info_data.sql", executionPhase = AFTER_TEST_METHOD)
     })
-    void shouldReturn200AndJsonContentTypeAndResponseAsExpectedWhenGetSuccessful(){
+    void shouldReturn200AndJsonContentTypeAndResponseAsExpectedWhenGetSuccessful() {
         ResponseEntity<AdditionalInformationDto> response = restTemplate.exchange(
-                CV_ADDITIONAL_INFO_URL_TEMPLATE, HttpMethod.GET,
-                null, AdditionalInformationDto.class);
+                CV_ADDITIONAL_INFO_URL_TEMPLATE, HttpMethod.GET, null, AdditionalInformationDto.class);
 
         AdditionalInformationDto responseAdditionalInfo = response.getBody();
 
@@ -207,9 +205,8 @@ public class AdditionalInformationAPIControllerIntegrationTest {
 
     @Test
     void shouldReturn404AndJsonContentTypeWhenDeleteAndCvNotFound() {
-        ResponseEntity<ErrorResponse> response = restTemplate.exchange(
-                CV_ADDITIONAL_INFO_URL_TEMPLATE, HttpMethod.DELETE,
-                null, ErrorResponse.class);
+        ResponseEntity<ErrorResponse> response =
+                restTemplate.exchange(CV_ADDITIONAL_INFO_URL_TEMPLATE, HttpMethod.DELETE, null, ErrorResponse.class);
 
         assertThat(response.getStatusCode()).isEqualTo(HttpStatus.NOT_FOUND);
         assertThat(response.getHeaders().getContentType()).isEqualTo(MediaType.APPLICATION_JSON);
@@ -217,14 +214,13 @@ public class AdditionalInformationAPIControllerIntegrationTest {
 
     @Test
     @SqlGroup({
-            @Sql(scripts = "classpath:testdata/add_cvs.sql", executionPhase = BEFORE_TEST_METHOD),
-            @Sql(scripts = "classpath:testdata/add_additional_information_data.sql", executionPhase = BEFORE_TEST_METHOD),
-            @Sql(scripts = "classpath:testdata/clear_cvs_with_additional_info_data.sql", executionPhase = AFTER_TEST_METHOD)
+        @Sql(scripts = "classpath:testdata/add_cvs.sql", executionPhase = BEFORE_TEST_METHOD),
+        @Sql(scripts = "classpath:testdata/add_additional_information_data.sql", executionPhase = BEFORE_TEST_METHOD),
+        @Sql(scripts = "classpath:testdata/clear_cvs_with_additional_info_data.sql", executionPhase = AFTER_TEST_METHOD)
     })
-    void shouldReturn204AndResponseHasNoContentWhenDeleteSuccessful(){
+    void shouldReturn204AndResponseHasNoContentWhenDeleteSuccessful() {
         ResponseEntity<AdditionalInformationDto> response = restTemplate.exchange(
-                CV_ADDITIONAL_INFO_URL_TEMPLATE, HttpMethod.DELETE,
-                null, AdditionalInformationDto.class);
+                CV_ADDITIONAL_INFO_URL_TEMPLATE, HttpMethod.DELETE, null, AdditionalInformationDto.class);
 
         assertThat(response.getStatusCode()).isEqualTo(HttpStatus.NO_CONTENT);
         assertThat(response.getBody()).isNull();

@@ -6,6 +6,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultHandlers.
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
+import by.javaguru.profiler.MockMvcTest;
 import by.javaguru.profiler.usecasses.LanguageService;
 import by.javaguru.profiler.usecasses.dto.LanguageResponseDto;
 import by.javaguru.profiler.util.LanguageTestData;
@@ -13,25 +14,21 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import java.util.List;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
-import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
-import org.springframework.boot.test.mock.mockito.MockBean;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.MvcResult;
 import org.springframework.test.web.servlet.request.MockMvcRequestBuilders;
 
-@WebMvcTest(controllers = LanguageApiController.class)
-@AutoConfigureMockMvc(addFilters = false)
+@MockMvcTest
 class LanguageApiControllerTest {
 
     @Autowired
     private MockMvc mockMvc;
 
-    @MockBean
-    private LanguageService languageService;
-
     @Autowired
     private ObjectMapper objectMapper;
+
+    @Autowired
+    private LanguageService languageService;
 
     @Test
     void shouldReturn200WhenGettingLanguageList() throws Exception {

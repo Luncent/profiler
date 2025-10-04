@@ -1,13 +1,18 @@
 package by.javaguru.profiler.api.controllers;
 
-import static by.javaguru.profiler.util.CountryTestData.*;
+import static by.javaguru.profiler.util.CountryTestData.COUNTRIES_URL_TEMPLATE;
+import static by.javaguru.profiler.util.CountryTestData.DEFAULT_COUNTRY_NAME;
+import static by.javaguru.profiler.util.CountryTestData.createCountryDto;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.mockito.Mockito.*;
+import static org.mockito.Mockito.times;
+import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.when;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
+import by.javaguru.profiler.MockMvcTest;
 import by.javaguru.profiler.usecasses.CountryService;
 import by.javaguru.profiler.usecasses.dto.CountryDto;
 import com.fasterxml.jackson.core.type.TypeReference;
@@ -15,15 +20,11 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import java.util.List;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
-import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
-import org.springframework.boot.test.mock.mockito.MockBean;
 import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.MvcResult;
 
-@WebMvcTest(controllers = CountryApiController.class)
-@AutoConfigureMockMvc(addFilters = false)
+@MockMvcTest
 class CountryApiControllerTest {
 
     @Autowired
@@ -32,7 +33,7 @@ class CountryApiControllerTest {
     @Autowired
     private ObjectMapper objectMapper;
 
-    @MockBean
+    @Autowired
     private CountryService countryService;
 
     @Test

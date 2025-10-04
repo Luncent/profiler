@@ -1,13 +1,13 @@
 package by.javaguru.profiler.usecasses.mapper;
 
+import static by.javaguru.profiler.util.AdditionalInformationTestData.createValidAdditionalInformation;
+import static by.javaguru.profiler.util.AdditionalInformationTestData.createValidAdditionalInformationDto;
+import static org.assertj.core.api.Assertions.assertThat;
+
 import by.javaguru.profiler.persistence.model.AdditionalInformation;
 import by.javaguru.profiler.usecasses.dto.AdditionalInformationDto;
 import org.junit.jupiter.api.Test;
 import org.mapstruct.factory.Mappers;
-
-import static by.javaguru.profiler.util.AdditionalInformationTestData.createValidAdditionalInformation;
-import static by.javaguru.profiler.util.AdditionalInformationTestData.createValidAdditionalInformationDto;
-import static org.assertj.core.api.Assertions.assertThat;
 
 public class AdditionalInformationMapperTest {
 
@@ -43,8 +43,7 @@ public class AdditionalInformationMapperTest {
     void updateFromRequest() {
         AdditionalInformation additionalInformation = createValidAdditionalInformation();
 
-        AdditionalInformationDto additionalInfoDto =
-                new AdditionalInformationDto("NEW additional info", null, null);
+        AdditionalInformationDto additionalInfoDto = new AdditionalInformationDto("NEW additional info", null, null);
 
         mapper.updateFromRequest(additionalInformation, additionalInfoDto);
 

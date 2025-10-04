@@ -12,11 +12,10 @@ import by.javaguru.profiler.persistence.repository.CurriculumVitaeRepository;
 import by.javaguru.profiler.usecasses.AdditionalInformationService;
 import by.javaguru.profiler.usecasses.dto.AdditionalInformationDto;
 import by.javaguru.profiler.usecasses.mapper.AdditionalInformationMapper;
+import java.util.Optional;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-
-import java.util.Optional;
 
 @Service
 @RequiredArgsConstructor
@@ -42,7 +41,8 @@ public class AdditionalInformationServiceImpl implements AdditionalInformationSe
 
     private CurriculumVitae findCvByUuid(String cvUuid) {
         return Optional.ofNullable(curriculumVitaeRepository.getWithAdditionalInformationByUuid(cvUuid))
-                .orElseThrow(() -> new CurriculumVitaeNotFoundException(format(CURRICULUM_VITAE_NOT_FOUND_MSG, cvUuid)));
+                .orElseThrow(
+                        () -> new CurriculumVitaeNotFoundException(format(CURRICULUM_VITAE_NOT_FOUND_MSG, cvUuid)));
     }
 
     private void checkAdditionalInfoExistence(CurriculumVitae curriculumVitae) {
