@@ -12,6 +12,10 @@ spring:
   jpa:
     hibernate:
       ddl-auto: none
+    properties:
+      hibernate:
+        format_sql: true
+        show_sql: true
   jackson:
     deserialization:
       fail-on-unknown-properties: true
@@ -31,3 +35,7 @@ image:
 
 curriculum-vitae:
   number-of-user-curriculum-vitae: 5
+
+security:
+  dont-touch: "VGhpc29ubGluZUJhc2U2NGVuY29kaW5ndG9vbGhlbHBz"
+  expiration-millis: 60000
