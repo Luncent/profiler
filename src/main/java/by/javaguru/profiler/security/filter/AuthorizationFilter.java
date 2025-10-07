@@ -33,6 +33,10 @@ public class AuthorizationFilter extends OncePerRequestFilter {
     }
 
     private String extractBearerToken(HttpServletRequest request) {
-        return request.getHeader("Authorization").substring("Bearer ".length());
+        try {
+            return request.getHeader("Authorization").substring("Bearer ".length());
+        }catch (Exception e) {
+            return null;
+        }
     }
 }
