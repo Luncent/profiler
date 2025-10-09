@@ -1,7 +1,7 @@
 package by.javaguru.profiler.security.service;
 
-import by.javaguru.profiler.security.dto.UserAuthResponse;
-import by.javaguru.profiler.security.dto.UserLoginDto;
+import by.javaguru.profiler.security.dto.AuthResponse;
+import by.javaguru.profiler.security.dto.AuthRequest;
 import by.javaguru.profiler.security.jwt.AccessTokenFactory;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.authentication.AuthenticationManager;
@@ -17,11 +17,11 @@ public class AuthService {
 
     private final AccessTokenFactory accessTokenFactory;
 
-    public UserAuthResponse authenticate(UserLoginDto userLoginDto) {
-        Authentication authentication = new UsernamePasswordAuthenticationToken(userLoginDto.email(), userLoginDto.password());
+    public AuthResponse authenticate(AuthRequest authRequest) {
+        Authentication authentication = new UsernamePasswordAuthenticationToken(authRequest.email(), authRequest.password());
         authentication = authenticationManager.authenticate(authentication);
         String accessToken = accessTokenFactory.createAccessToken(authentication);
-        return new UserAuthResponse(authentication.getName(), accessToken);
+        return new AuthResponse(authentication.getName(), accessToken);
     }
 
 }

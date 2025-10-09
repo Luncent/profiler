@@ -1,7 +1,9 @@
 package by.javaguru.profiler.security.jwt;
 
+import by.javaguru.profiler.api.exception.JWTValidationException;
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jws;
+import io.jsonwebtoken.JwtException;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.SignatureAlgorithm;
 import jakarta.annotation.PostConstruct;
@@ -47,33 +49,36 @@ public class AccessTokenFactoryImpl implements AccessTokenFactory {
         Date expiryDate = new Date(now.getTime() + ttlInMillis);
 
         return Jwts.builder()
-                .claim("username", authentication.getName())
+                .subject(authentication.getName())
                 .claim("authorities", authentication.getAuthorities())
                 .issuedAt(now)
+                .issuer("profiler service")
                 .expiration(expiryDate)
                 .signWith(encryptionKey)
                 .compact();
     }
 
     @Override
+    @SuppressWarnings("unchecked")
     public Authentication getAuthentication(String accessToken) {
-        validateAccessToken(accessToken);
-        Jws<Claims> jws = Jwts.parser()
-                .verifyWith(encryptionKey)
-                .build().
-                parseSignedClaims(accessToken);
+        Jws<Claims> jws = parseJwt(accessToken);
 
-        String username = jws.getPayload().get("username").toString();
+        String username = jws.getPayload().getSubject();
         List<LinkedHashMap<String, String>> authoritiesRaw = (List<LinkedHashMap<String, String>>) jws.getPayload().get("authorities");
         List<GrantedAuthority> authorities = authoritiesRaw.stream()
-                .map(authority -> new SimpleGrantedAuthority(authority.get("authority").toString()))
+                .map(authority -> new SimpleGrantedAuthority(authority.get("authority")))
                 .collect(toList());
-        Authentication auth = new UsernamePasswordAuthenticationToken(username, null, authorities);
-        return auth;
+        return new UsernamePasswordAuthenticationToken(username, null, authorities);
     }
 
-    @Override
-    public boolean validateAccessToken(String accessToken) {
-        return true;
+    private Jws<Claims> parseJwt(String accessToken) {
+        try {
+            return Jwts.parser()
+                    .verifyWith(encryptionKey)
+                    .build()
+                    .parseSignedClaims(accessToken);
+        } catch (Exception e) {
+            throw new JWTValidationException("Token validation error: "+ e.getMessage(), e);
+        }
     }
 }

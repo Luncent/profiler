@@ -8,6 +8,4 @@ public interface AccessTokenFactory {
 
     Authentication getAuthentication(String accessToken);
 
-    boolean validateAccessToken(String accessToken);
-
 }
